@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Web NovelKu</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      margin: 0;
+      background: #f8f9fa;
+      color: #333;
+    }
+    header {
+      background: #3a3d98;
+      color: white;
+      padding: 15px 30px;
+      text-align: center;
+    }
+    nav {
+      background: #2e3085;
+      padding: 10px;
+      text-align: center;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: bold;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+    main {
+      max-width: 900px;
+      margin: 20px auto;
+      padding: 20px;
+      background: white;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      border-radius: 8px;
+    }
+    .novel-card {
+      border-bottom: 1px solid #ddd;
+      padding: 15px 0;
+    }
+    .novel-card:last-child {
+      border-bottom: none;
+    }
+    .novel-card h3 {
+      margin: 0;
+      color: #3a3d98;
+    }
+    .btn {
+      background: #3a3d98;
+      color: white;
+      padding: 8px 15px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .btn:hover {
+      background: #2e3085;
+    }
+    footer {
+      text-align: center;
+      padding: 15px;
+      background: #2e3085;
+      color: white;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>NovelKu 📖</h1>
+    <p>Baca dan tulis novel favoritmu!</p>
+  </header>
+
+  <nav>
+    <a href="#" onclick="showHome()">Beranda</a>
+    <a href="#" onclick="showWrite()">Tulis Novel</a>
+  </nav>
+
+  <main id="content">
+    <!-- Konten akan dimasukkan lewat JavaScript -->
+  </main>
+
+  <footer>
+    <p>© 2025 NovelKu. Dibuat dengan ❤️ oleh Kamu.</p>
+  </footer>
+
+  <script>
+    const content = document.getElementById('content');
+
+    const novels = [
+      { title: "Langit Senja", author: "Rani P.", excerpt: "Sebuah kisah cinta yang tumbuh di bawah langit jingga...", text: "Bab 1: Di bawah langit senja, aku melihatnya lagi..." },
+      { title: "Dunia Paralel", author: "Adi S.", excerpt: "Petualangan tak terduga melintasi dua dunia yang berbeda.", text: "Bab 1: Pagi itu, cermin di kamarku bergetar..." }
+    ];
+
+    function showHome() {
+      content.innerHTML = `<h2>Daftar Novel</h2>` +
+        novels.map((n, i) => `
+          <div class="novel-card">
+            <h3>${n.title}</h3>
+            <p><em>oleh ${n.author}</em></p>
+            <p>${n.excerpt}</p>
+            <button class="btn" onclick="readNovel(${i})">Baca</button>
+          </div>
+        `).join('');
+    }
+
+    function readNovel(index) {
+      const n = novels[index];
+      content.innerHTML = `
+        <button class="btn" onclick="showHome()">⬅ Kembali</button>
+        <h2>${n.title}</h2>
+        <p><em>oleh ${n.author}</em></p>
+        <hr>
+        <p>${n.text}</p>
+      `;
+    }
+
+    function showWrite() {
+      content.innerHTML = `
+        <h2>Tulis Novel Baru</h2>
+        <label>Judul:</label><br>
+        <input id="judul" type="text" style="width:100%; padding:8px"><br><br>
+        <label>Penulis:</label><br>
+        <input id="penulis" type="text" style="width:100%; padding:8px"><br><br>
+        <label>Isi Novel:</label><br>
+        <textarea id="isi" rows="6" style="width:100%; padding:8px"></textarea><br><br>
+        <button class="btn" onclick="saveNovel()">Simpan</button>
+      `;
+    }
+
+    function saveNovel() {
+      const title = document.getElementById('judul').value;
+      const author = document.getElementById('penulis').value;
+      const text = document.getElementById('isi').value;
+
+      if (!title || !author || !text) {
+        alert("Isi semua kolom dulu ya!");
+        return;
+      }
+
+      novels.push({ title, author, excerpt: text.substring(0, 80) + "...", text });
+      alert("Novel berhasil disimpan!");
+      showHome();
+    }
+
+    showHome();
+  </script>
+</body>
+</html>
